@@ -1,12 +1,23 @@
-# 🚖 Ola Ride Booking Analysis using SQL
+# 🚖 Ola Ride Booking Analysis | SQL + Power BI
 
-MySQL project that analyzes Ola ride booking data to uncover booking, customer, driver, cancellation, payment, and revenue insights.
+End-to-end data analytics project that turns Ola ride-booking data into business insights using MySQL and Power BI. The workflow covers data loading, quality checks, SQL analysis, a reusable reporting layer, and an interactive executive dashboard.
+
+## Business objective
+
+Help operations and business teams monitor booking health, revenue, customer behaviour, driver performance, payment preferences, and cancellation patterns. The analysis is designed to identify where bookings are lost and which vehicle, customer, and payment segments drive value.
 
 ## Tools used
 
 - MySQL
 - MySQL Workbench
+- Power BI Desktop
 - GitHub
+
+## Analytics workflow
+
+```text
+CSV booking data → MySQL staging table → SQL analysis & views → Power BI model → Executive dashboard
+```
 
 ## Project structure
 
@@ -20,6 +31,9 @@ Ola-Ride-Booking-Analysis-SQL/
 │   ├── 03_Data_Import.sql
 │   ├── 04_SQL_Analysis.sql
 │   └── 05_Create_Views.sql
+├── PowerBI/
+│   ├── DAX_Measures.dax
+│   └── README.md
 ├── Screenshots/
 ├── README.md
 ├── LICENSE
@@ -29,6 +43,10 @@ Ola-Ride-Booking-Analysis-SQL/
 ## Dataset
 
 The dataset includes booking ID, booking status, customer ID, vehicle type, route details, cancellation reason, booking value, ride distance, ratings, and payment method.
+
+### Data quality checks
+
+Before creating visuals, validate that booking IDs are unique, numerical fields have the correct data type, and cancellation reasons are populated only for cancelled bookings. The Power Query preparation checklist is in [PowerBI/Power_Query_Transformations.md](PowerBI/Power_Query_Transformations.md).
 
 ## Business questions answered
 
@@ -56,16 +74,40 @@ The dataset includes booking ID, booking status, customer ID, vehicle type, rout
 
 `SELECT`, `WHERE`, `GROUP BY`, `ORDER BY`, `LIMIT`, `COUNT()`, `SUM()`, `AVG()`, `MAX()`, `MIN()`, and `CREATE VIEW`.
 
+## Power BI dashboard
+
+The Power BI dashboard is structured for stakeholder reporting and includes three focused pages:
+
+| Page | Primary decisions supported |
+| --- | --- |
+| Booking Overview | Monitor volume, revenue, completion, and cancellations over time. |
+| Customer & Driver Insights | Compare service quality, high-value customers, driver performance, and cancellation reasons. |
+| Revenue & Payments | Understand vehicle contribution, payment mix, ride distance, and UPI adoption. |
+
+The `PowerBI` folder contains DAX measures, data preparation steps, and a dashboard wireframe. It reports total bookings, successful rides, cancellation rate, booking value, ride distance, ratings, vehicle performance, payment methods, and cancellation reasons.
+
+Use [PowerBI/README.md](PowerBI/README.md) to build `Ola_Ride_Booking_Dashboard.pbix` in Power BI Desktop. Then export dashboard images to `Screenshots/`.
+
+## Key performance indicators
+
+- Total bookings and successful bookings
+- Customer and driver cancellation counts and cancellation rate
+- Total and average booking value
+- Total and average ride distance
+- Average driver and customer ratings
+- UPI booking value and payment-method mix
+
 ## Future improvements
 
-- Window functions and CTEs
-- Stored procedures and triggers
-- Indexing and query optimization
-- Power BI dashboard
+- Date dimension and time-intelligence measures
+- Incremental refresh and scheduled Power BI refresh
+- Drill-through pages for vehicle type and customer details
+- MySQL indexes and query performance benchmarking
+- Forecasting and cancellation-risk modelling
 
 ## Author
 
 Prince Kumar Singh
 
-- LinkedIn: Add your LinkedIn URL
-- GitHub: Add your GitHub URL
+- LinkedIn: https://www.linkedin.com/in/prince-kumar-singh-650486233/
+- GitHub: Add your GitHub URL : https://github.com/princesingh131998

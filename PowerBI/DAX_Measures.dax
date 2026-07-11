@@ -1,0 +1,76 @@
+-- ===========================================================
+-- Ola Ride Booking Dashboard: DAX measures
+-- Table name expected: booking
+-- ===========================================================
+
+Total Bookings = COUNTROWS(booking)
+
+Successful Bookings =
+CALCULATE(
+    [Total Bookings],
+    booking[booking_status] = "Success"
+)
+
+Customer Cancelled Rides =
+CALCULATE(
+    [Total Bookings],
+    booking[booking_status] IN { "Cancelled by Customer", "Canceled by Customer" }
+)
+
+Driver Cancelled Rides =
+CALCULATE(
+    [Total Bookings],
+    booking[booking_status] IN { "Cancelled by Driver", "Canceled by Driver" }
+)
+
+Incomplete Rides =
+CALCULATE(
+    [Total Bookings],
+    booking[booking_status] = "Incomplete"
+)
+
+Cancellation Rate =
+DIVIDE(
+    [Customer Cancelled Rides] + [Driver Cancelled Rides],
+    [Total Bookings],
+    0
+)
+
+Total Booking Value =
+CALCULATE(
+    SUM(booking[booking_value]),
+    booking[booking_status] = "Success"
+)
+
+Average Booking Value =
+DIVIDE([Total Booking Value], [Successful Bookings], 0)
+
+Total Ride Distance =
+CALCULATE(
+    SUM(booking[ride_distance]),
+    booking[booking_status] = "Success"
+)
+
+Average Ride Distance =
+DIVIDE([Total Ride Distance], [Successful Bookings], 0)
+
+Average Driver Rating =
+CALCULATE(
+    AVERAGE(booking[driver_ratings]),
+    booking[booking_status] = "Success"
+)
+
+Average Customer Rating =
+CALCULATE(
+    AVERAGE(booking[customer_rating]),
+    booking[booking_status] = "Success"
+)
+
+UPI Booking Value =
+CALCULATE(
+    [Total Booking Value],
+    booking[payment_method] = "UPI"
+)
+
+UPI Booking Value % =
+DIVIDE([UPI Booking Value], [Total Booking Value], 0)

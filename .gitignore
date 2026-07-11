@@ -7,3 +7,6 @@ Dataset/*.csv
 *.log
 .DS_Store
 Thumbs.db
+
+# Power BI local backup files
+PowerBI/*.pbix.tmp
