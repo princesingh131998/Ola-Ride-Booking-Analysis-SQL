@@ -1,0 +1,9 @@
+# Dataset may be large or contain sensitive information.
+Dataset/*.csv
+!Dataset/.gitkeep
+
+# MySQL Workbench and local OS files
+*.mwb.user
+*.log
+.DS_Store
+Thumbs.db
