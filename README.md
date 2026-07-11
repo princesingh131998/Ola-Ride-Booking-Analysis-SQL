@@ -88,6 +88,8 @@ The `PowerBI` folder contains DAX measures, data preparation steps, and a dashbo
 
 Use [PowerBI/README.md](PowerBI/README.md) to build `Ola_Ride_Booking_Dashboard.pbix` in Power BI Desktop. Then export dashboard images to `Screenshots/`.
 
+See the GitHub-rendered [dashboard preview](PowerBI/Dashboard_Preview.md) for a visual layout of the three report pages.
+
 ## Key performance indicators
 
 - Total bookings and successful bookings
